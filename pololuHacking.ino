@@ -1,0 +1,84 @@
+#include <Pololu3piPlus32U4.h>
+#include <PololuMenu.h>
+#include "Shared.h"
+#include "Drawing.h"
+ 
+using namespace Pololu3piPlus32U4;
+ 
+OLED display; 
+Motors motors;
+ButtonA buttonA;
+ButtonB buttonB;
+ButtonC buttonC;
+Buzzer buzzer;
+
+Drawing pololuDraw;
+ 
+void loadCustomCharacters()
+{
+  static const char levels[] PROGMEM = {
+    0, 0, 0, 0, 0, 0, 0, 63, 63, 63, 63, 63, 63, 63
+  };
+  display.loadCustomCharacter(levels + 0, 0);  // 1 bar
+  display.loadCustomCharacter(levels + 1, 1);  // 2 bars
+  display.loadCustomCharacter(levels + 2, 2);  // 3 bars
+  display.loadCustomCharacter(levels + 3, 3);  // 4 bars
+  display.loadCustomCharacter(levels + 4, 4);  // 5 bars
+  display.loadCustomCharacter(levels + 5, 5);  // 6 bars
+  display.loadCustomCharacter(levels + 6, 6);  // 7 bars
+}
+
+// int speed = 30;
+// int speed2 = 400;
+ 
+void flower() {
+  pololuDraw.drawFlower();
+};
+
+void spiral() {
+  pololuDraw.drawSpiral();
+};
+
+PololuMenu<typeof(display)> menu;
+
+void selectDrawing() {
+
+  display.clear();
+  display.print(F("Drawing"));
+  display.gotoXY(0,1);
+  display.print(F("Select"));
+  delay(1000);
+
+  static const PololuMenuItem items[] = {
+    { F("Flower"), flower },
+    { F("Spiral"), spiral },
+  };
+
+  menu.setItems(items, 2);
+  menu.setDisplay(display);
+  menu.setBuzzer(buzzer);
+  menu.setButtons(buttonA, buttonB, buttonC);
+
+  while(!menu.select());
+
+  display.gotoXY(0,1);
+  display.print("OK!  ...");
+
+}
+
+void setup() {
+  // put your setup code here, to run once:
+ loadCustomCharacters();
+ buzzer.play(">g32>>c32");
+ selectDrawing();
+ display.clear();
+
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  pololuDraw.drawingLoop();
+
+}
+ 
+ 
