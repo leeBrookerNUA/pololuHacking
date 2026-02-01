@@ -39,6 +39,18 @@ void spiral() {
   pololuDraw.drawSpiral();
 };
 
+void circle() {
+  pololuDraw.drawCircle();
+}
+
+void star() {
+  pololuDraw.drawStar();
+}
+
+void heart() {
+  pololuDraw.drawHeart();
+}
+
 PololuMenu<typeof(display)> menu;
 
 void selectDrawing() {
@@ -52,9 +64,12 @@ void selectDrawing() {
   static const PololuMenuItem items[] = {
     { F("Flower"), flower },
     { F("Spiral"), spiral },
+    { F("Circle"), circle },
+    { F("Star"), star },
+    { F("Heart"), heart },
   };
 
-  menu.setItems(items, 2);
+  menu.setItems(items, 5);
   menu.setDisplay(display);
   menu.setBuzzer(buzzer);
   menu.setButtons(buttonA, buttonB, buttonC);

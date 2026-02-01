@@ -6,7 +6,9 @@ enum Shape {
   NONE,
   FLOWER,
   SPIRAL,
-  CIRCLE
+  CIRCLE,
+  STAR,
+  HEART
 };
 
 class Drawing {
@@ -30,7 +32,11 @@ class Drawing {
 
   void drawSpiral();
 
+  void drawCircle();
 
+  void drawStar();
+
+  void drawHeart();
 
 
 };
