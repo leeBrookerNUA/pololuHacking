@@ -32,23 +32,23 @@ void loadCustomCharacters()
 // int speed2 = 400;
  
 void flower() {
-  pololuDraw.drawFlower();
+  pololuDraw.shape = FLOWER;
 };
 
 void spiral() {
-  pololuDraw.drawSpiral();
+  pololuDraw.shape = SPIRAL;
 };
 
 void circle() {
-  pololuDraw.drawCircle();
+  pololuDraw.shape = CIRCLE;
 }
 
 void star() {
-  pololuDraw.drawStar();
+  pololuDraw.shape = STAR;
 }
 
 void heart() {
-  pololuDraw.drawHeart();
+  pololuDraw.shape = HEART;
 }
 
 PololuMenu<typeof(display)> menu;

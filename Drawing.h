@@ -15,9 +15,9 @@ class Drawing {
 
   private:
 
-  Shape shape;
-
   void printScreen();
+
+  void penInstructions();
 
   void playMusic();
 
@@ -26,17 +26,9 @@ class Drawing {
 
   Drawing();
 
+  Shape shape;
+
   void drawingLoop();
-
-  void drawFlower();
-
-  void drawSpiral();
-
-  void drawCircle();
-
-  void drawStar();
-
-  void drawHeart();
 
 
 };
