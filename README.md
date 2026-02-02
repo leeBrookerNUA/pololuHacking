@@ -8,6 +8,7 @@
 - [Pololu 3pi+ 32U4](https://www.pololu.com/product/4975)
 - [Pololu Pen Holder](https://github.com/leeBrookerNUA/pololuHacking/blob/main/LeePololuPenV2.stl)
 - White Paper(A3 or larger recommended)
+- At least 1 pen/pencil
 
 ### Arduino IDE Setup
 **To be able to use a Pololu with the Arduino IDE you must install the corresponding board and libraries**

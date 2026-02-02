@@ -1,5 +1,6 @@
 #include <Pololu3piPlus32U4.h>
 #include <PololuMenu.h>
+#include <Servo.h>
 
 using namespace Pololu3piPlus32U4;
 
@@ -51,6 +52,20 @@ void Drawing::printScreen() {
     display.print(F("Heart"));
   }
 
+  if (shape == SMILE) {
+    display.clear();
+    display.print(F("Drawing"));
+    display.gotoXY(0, 1);
+    display.print(F("Smile"));
+  }
+
+  if (shape == TEST) {
+    display.clear();
+    display.print(F("Drawing"));
+    display.gotoXY(0, 1);
+    display.print(F("Test"));
+  }
+
   if (shape == NONE) {
     display.clear();
     display.print(F("Finished"));
@@ -98,6 +113,38 @@ void Drawing::penInstructions() {
     display.gotoXY(0, 1);
     display.print(F("slot 5"));
   }
+
+  if (shape == SMILE) {
+    display.clear();
+    display.print(F("Pen in"));
+    display.gotoXY(0, 1);
+    display.print(F("slot 5"));
+  }
+
+  if (shape == TEST) {
+    display.clear();
+    display.print(F("Pen"));
+    display.gotoXY(0, 1);
+    display.print(F("Test"));
+  }
+
+}
+
+
+void Drawing::raisePen() {
+
+  // myServo.write(180);
+  display.clear();
+  display.print(F("^"));
+
+}
+
+
+void Drawing::lowerPen() {
+
+  // myServo.write(0);
+  display.clear();
+  display.print(F("v"));
 
 }
 
@@ -211,6 +258,43 @@ void Drawing::drawingLoop() {
     delay(100);
 
     shape = NONE;
+  }
+
+  if(shape == SMILE) {
+
+    motors.setSpeeds(100, -100);
+    delay(1600);
+    motors.setSpeeds(0, 0);
+    delay(200);
+
+    motors.setSpeeds(200, 50);
+    delay(600);
+    motors.setSpeeds(0, 0);
+    delay(100);
+
+    motors.setSpeeds(-100, -100);
+    delay(1500);
+    motors.setSpeeds(0, 0);
+    delay(100);
+
+    shape = NONE;
+
+    raisePen();
+    delay(1000);
+    
+    lowerPen();
+    delay(1000);
+
+  }
+
+  if(shape == TEST) {
+
+    motors.setSpeeds(100, 100);
+    delay(1000);
+    motors.setSpeeds(0, 0);
+
+    shape = NONE;
+
   }
 
   printScreen();

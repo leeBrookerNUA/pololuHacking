@@ -1,6 +1,8 @@
 #ifndef DRAW_H
 #define DRAW_H
 
+#include <Servo.h>
+
 // enum of shapes the Pololu can draw
 enum Shape {
   NONE,
@@ -8,7 +10,9 @@ enum Shape {
   SPIRAL,
   CIRCLE,
   STAR,
-  HEART
+  HEART,
+  SMILE,
+  TEST
 };
 
 class Drawing {
@@ -19,12 +23,19 @@ class Drawing {
 
   void penInstructions();
 
+  // electronics not implemented yet!
+  void raisePen();
+
+  void lowerPen();
+
 
   public:
 
   Drawing();
 
   Shape shape;
+
+  Servo myServo;
 
   void drawingLoop();
 
