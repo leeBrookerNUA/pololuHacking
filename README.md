@@ -40,8 +40,7 @@
 
 **The class, Drawing.h/Drawing.cc, contains an enum to store the shapes that can be drawn, functions to instruct the user where to put their pens, and functions to raise and lower the pens.**
 
-***Note:*** *Servos have not been implemented as of this time, the raise/lower functions have been commented out*
-*The other files are default Pololu files and are required for the code to run.*
+***Note:*** *Servos have not been implemented as of this time, the raise/lower functions have been commented out. Unmentioned files are default Pololu files and are required for the code to run.*
 
 
 ### Troubleshooting
