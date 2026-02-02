@@ -6,6 +6,7 @@
 
 ### Hardware
 - [Pololu 3pi+ 32U4](https://www.pololu.com/product/4975)
+- [Pololu Pen Holder](https://github.com/leeBrookerNUA/pololuHacking/blob/main/LeePololuPenV2.stl)
 - White Paper(A3 or larger recommended)
 
 ### Arduino IDE Setup
@@ -26,7 +27,10 @@
 - Upload the code to the Pololu
 
 ### Hardware
-- Place the Pololu on your paper
+- Print the .stl file using a 3d printer
+- Attatch it to your Pololu
+- Place the Pololu on a piece of paper
+- Turn on the Pololu and follow the on screen instructions
 
 
 ### Code Structure
