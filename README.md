@@ -31,18 +31,28 @@
 - Print the .stl file using a 3d printer
 - Attatch it to your Pololu
 - Place the Pololu on a piece of paper
-- Turn on the Pololu and follow the on screen instructions
-
+- Turn on the Pololu and follow the on screen instructions, inserting a pen into the indicated spot
+***Optional:*** *Add extra pens to the other spots to create new effects*
+- Have fun drawing!
 
 ### Code Structure
-**The main file,**
+**The main file, pololuHacking.ino, contains the Pololu setup code, the OLED drawing menu code, and calls the Drawing class in it's main loop**
 
-**The class,**
-- 
+**The class, Drawing.h/Drawing.cc, contains an enum to store the shapes that can be drawn, functions to instruct the user where to put their pens, and functions to raise and lower the pens.**
 
+***Note:*** *Servos have not been implemented as of this time, the raise/lower functions have been commented out*
 *The other files are default Pololu files and are required for the code to run.*
 
 
 ### Troubleshooting
-**If the Pololu is :**
-- 
+**If the Pololu is turning too far/narrow and messing up the shape**
+- Edit the values in **Drawing.cc**'s **drawingLoop()** under: *if(shape == [name of malfunctioning shape]){}*
+
+**If the Pololu doesn't stop after "Drawing Finished" appears on the OLED:**
+- Comment out the servo code
+
+### To Add
+- Hack Pololu to accept servos
+- Code servos to raise and lower pens without affecting the Pololu's motors
+- 3D model housing for the servos
+- 3D model supports so servos can raise and lower pens
