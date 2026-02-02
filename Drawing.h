@@ -19,8 +19,6 @@ class Drawing {
 
   void penInstructions();
 
-  void playMusic();
-
 
   public:
 

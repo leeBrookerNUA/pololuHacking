@@ -30,6 +30,13 @@ void Drawing::printScreen() {
     display.print(F("Spiral"));
   }
 
+  if (shape == CIRCLE) {
+    display.clear();
+    display.print(F("Drawing"));
+    display.gotoXY(0, 1);
+    display.print(F("Circle"));
+  }
+
   if (shape == STAR) {
     display.clear();
     display.print(F("Drawing"));
@@ -59,57 +66,68 @@ void Drawing::penInstructions() {
 
   if (shape == FLOWER) {
     display.clear();
-    display.print(F("Drawing"));
+    display.print(F("Pen in"));
     display.gotoXY(0, 1);
-    display.print(F("Flower"));
+    display.print(F("any slot"));
   }
 
   if (shape == SPIRAL) {
     display.clear();
-    display.print(F("Drawing"));
+    display.print(F("Pen in"));
     display.gotoXY(0, 1);
-    display.print(F("Spiral"));
+    display.print(F("any slot"));
+  }
+
+  if (shape == CIRCLE) {
+    display.clear();
+    display.print(F("Pen in"));
+    display.gotoXY(0, 1);
+    display.print(F("any slot"));
   }
 
   if (shape == STAR) {
     display.clear();
-    display.print(F("Drawing"));
+    display.print(F("Pen in"));
     display.gotoXY(0, 1);
-    display.print(F("Star"));
+    display.print(F("slot 5"));
   }
 
   if (shape == HEART) {
     display.clear();
-    display.print(F("Drawing"));
+    display.print(F("Pen in"));
     display.gotoXY(0, 1);
-    display.print(F("Heart"));
+    display.print(F("slot 5"));
   }
 
-
-}
-
-
-void Drawing::playMusic() {
 }
 
 
 void Drawing::drawingLoop() {
 
+  penInstructions();
+  while(!buttonB.getSingleDebouncedPress());
+  display.clear();
   printScreen();
 
   if (shape == NONE) {
+    motors.setSpeeds(0, 0);
     return;
   }
 
   if (shape == FLOWER) {
-    motors.setSpeeds(-200, 200);
-    delay(800);
-    motors.setSpeeds(0, 0);
-    delay(100);
-    motors.setSpeeds(200, 200);
-    delay(500);
-    motors.setSpeeds(0, 0);
-    delay(100);
+
+    for (int i = 0; i < 14;) {
+      motors.setSpeeds(200, 200);
+      delay(500);
+      motors.setSpeeds(0, 0);
+      delay(100);
+      motors.setSpeeds(-200, 200);
+      delay(800);
+      motors.setSpeeds(0, 0);
+      delay(100);
+      i++;
+    }
+    shape = NONE;
   }
 
   if (shape == SPIRAL) {
@@ -121,12 +139,12 @@ void Drawing::drawingLoop() {
       outerWheel = outerWheel + 12;
     }
     shape = NONE;
-    motors.setSpeeds(0, 0);
   }
 
   if (shape == CIRCLE) {
     motors.setSpeeds(100, -100);
-    delay(800);
+    delay(3200);
+    motors.setSpeeds(0, 0);
 
     shape = NONE;
   }
@@ -194,4 +212,6 @@ void Drawing::drawingLoop() {
 
     shape = NONE;
   }
+
+  printScreen();
 }

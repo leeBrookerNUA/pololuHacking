@@ -5,6 +5,7 @@
  
 using namespace Pololu3piPlus32U4;
  
+// button, wheel, screen and speaker setup
 OLED display; 
 Motors motors;
 ButtonA buttonA;
@@ -12,8 +13,10 @@ ButtonB buttonB;
 ButtonC buttonC;
 Buzzer buzzer;
 
+//drawing class
 Drawing pololuDraw;
- 
+
+//default pololu setup for screeen print
 void loadCustomCharacters()
 {
   static const char levels[] PROGMEM = {
@@ -28,9 +31,7 @@ void loadCustomCharacters()
   display.loadCustomCharacter(levels + 6, 6);  // 7 bars
 }
 
-// int speed = 30;
-// int speed2 = 400;
- 
+// functions to select which shape is drawn 
 void flower() {
   pololuDraw.shape = FLOWER;
 };
@@ -51,6 +52,7 @@ void heart() {
   pololuDraw.shape = HEART;
 }
 
+// shape selection menu screen output
 PololuMenu<typeof(display)> menu;
 
 void selectDrawing() {
@@ -81,18 +83,21 @@ void selectDrawing() {
 
 }
 
+// setup code runs the selection menu before the loop starts
 void setup() {
   // put your setup code here, to run once:
  loadCustomCharacters();
  buzzer.play(">g32>>c32");
- selectDrawing();
  display.clear();
 
 }
 
+// loop of selecting a drawing
 void loop() {
 
+  selectDrawing();
   pololuDraw.drawingLoop();
+  while(!buttonB.getSingleDebouncedPress());
 
 }
  
