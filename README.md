@@ -32,6 +32,7 @@
 - Attatch it to your Pololu
 - Place the Pololu on a piece of paper
 - Turn on the Pololu and follow the on screen instructions, inserting a pen into the indicated spot
+
 ***Optional:*** *Add extra pens to the other spots to create new effects*
 - Have fun drawing!
 
