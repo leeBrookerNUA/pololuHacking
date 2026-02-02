@@ -144,6 +144,7 @@ void Drawing::lowerPen() {
 
   // myServo.write(0);
   display.clear();
+  display.gotoXY(0, 1);
   display.print(F("v"));
 
 }
@@ -215,7 +216,7 @@ void Drawing::drawingLoop() {
       delay(100);
 
       motors.setSpeeds(-200, -50);
-      delay(1450);
+      delay(1500);
       motors.setSpeeds(0, 0);
       delay(100);
 
@@ -233,12 +234,12 @@ void Drawing::drawingLoop() {
   if (shape == HEART) {
 
     motors.setSpeeds(100, 100);
-    delay(1700);
+    delay(1900);
     motors.setSpeeds(0, 0);
     delay(100);
 
     motors.setSpeeds(-100, 100);
-    delay(2000);
+    delay(2050);
     motors.setSpeeds(0, 0);
     delay(100);
 
@@ -248,12 +249,12 @@ void Drawing::drawingLoop() {
     delay(100);
 
     motors.setSpeeds(-100, 100);
-    delay(2000);
+    delay(2050);
     motors.setSpeeds(0, 0);
     delay(100);
 
     motors.setSpeeds(100, 100);
-    delay(1700);
+    delay(1900);
     motors.setSpeeds(0, 0);
     delay(100);
 
@@ -262,29 +263,81 @@ void Drawing::drawingLoop() {
 
   if(shape == SMILE) {
 
+//curve of mouth
     motors.setSpeeds(100, -100);
-    delay(1600);
+    delay(1750);
     motors.setSpeeds(0, 0);
     delay(200);
 
+//turn
     motors.setSpeeds(200, 50);
-    delay(600);
+    delay(900);
     motors.setSpeeds(0, 0);
     delay(100);
 
+//line of mouth
     motors.setSpeeds(-100, -100);
-    delay(1500);
+    delay(1750);
     motors.setSpeeds(0, 0);
     delay(100);
 
-    shape = NONE;
+// electronics not implemented yet for raise/lower!
+    raisePen();
+    delay(500);
+
+//turn
+    motors.setSpeeds(-200, -50);
+    delay(900);
+    motors.setSpeeds(0, 0);
+    delay(100);
+
+//move to right eye
+    motors.setSpeeds(-100, -100);
+    delay(900);
+    motors.setSpeeds(0, 0);
+    delay(100);
+
+    lowerPen();
+    delay(500);
+
+//draw eye
+    motors.setSpeeds(200, 90);
+    delay(5200);
+    motors.setSpeeds(0, 0);
+    delay(100);
 
     raisePen();
-    delay(1000);
-    
-    lowerPen();
-    delay(1000);
+    delay(500);
 
+//turn
+    motors.setSpeeds(-200, -50);
+    delay(1050);
+    motors.setSpeeds(0, 0);
+    delay(100);
+    
+//move to other eye
+    motors.setSpeeds(-100, -100);
+    delay(2000);
+    motors.setSpeeds(0, 0);
+    delay(100);
+
+//turn
+    motors.setSpeeds(-200, -50);
+    delay(900);
+    motors.setSpeeds(0, 0);
+    delay(100);
+
+    lowerPen();
+    delay(500);
+
+//draw other eye
+    motors.setSpeeds(200, 90);
+    delay(5100);
+    motors.setSpeeds(0, 0);
+    delay(100);
+
+
+    shape = NONE;
   }
 
   if(shape == TEST) {
