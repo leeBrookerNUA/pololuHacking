@@ -83,7 +83,7 @@ void selectDrawing() {
 
 }
 
-// setup code runs the selection menu before the loop starts
+// setup code runs before the loop starts
 void setup() {
   // put your setup code here, to run once:
  loadCustomCharacters();
@@ -92,7 +92,7 @@ void setup() {
 
 }
 
-// loop of selecting a drawing
+// loop of drawing. selection function is here to allow multiple drawings to be done without resetting the pololu
 void loop() {
 
   selectDrawing();
