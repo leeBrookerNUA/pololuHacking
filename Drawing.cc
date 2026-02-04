@@ -170,7 +170,7 @@ void Drawing::drawingLoop() {
       motors.setSpeeds(0, 0);
       delay(100);
       motors.setSpeeds(-200, 200);
-      delay(800);
+      delay(900);
       motors.setSpeeds(0, 0);
       delay(100);
       i++;
@@ -191,7 +191,7 @@ void Drawing::drawingLoop() {
 
   if (shape == CIRCLE) {
     motors.setSpeeds(100, -100);
-    delay(3200);
+    delay(3500);
     motors.setSpeeds(0, 0);
 
     shape = NONE;
